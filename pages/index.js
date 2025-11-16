@@ -11,7 +11,7 @@ export default function Home() {
       <section className={utilStyles.headingMd}>
         <p>
           Technical Consultant, Servant Leader for Nonprofits | ReactJS & Python
-          Developer (certified) | Grant Writer (certified) | Machine Learning / Ai Enthusiast (certified) | Currently pursuing Masters in Science Degree in Ai
+          Developer (certified) | Grant Writer (certified) | Machine Learning (ML) / Artificial Intelligence (Ai) Enthusiast (certified) | Currently pursuing Masters in Science Degree in Ai
         </p>
 
         <hr />
