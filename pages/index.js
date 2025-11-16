@@ -24,12 +24,12 @@ export default function Home() {
         </p>
         <p>
           I can be reached on LinkedIn
-          <a href="https://www.linkedin.com/in/websitesupport247/">
+          <a href="https://www.linkedin.com/in/websitesupport247/" target="_blank">
             {" "}
             LinkedIn
           </a>{" "}
           or our website{" "}
-          <a href="https://bcah99.com/">
+          <a href="https://bcah99.org/" target="_blank">
             Blackbelt & Central Housing Authority Alabama
           </a>
           .
