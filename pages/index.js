@@ -1,7 +1,9 @@
 import Head from "next/head";
+import Link from "next/link";
+import Date from "../components/date";
 import Layout, { siteTitle } from "../components/layout";
-import utilStyles from '../styles/utils.module.css';
-import { getSortedPostsData } from '../lib/posts';
+import utilStyles from "../styles/utils.module.css";
+import { getSortedPostsData } from "../lib/posts";
 
 export async function getStaticProps() {
   const allPostsData = getSortedPostsData();
@@ -12,7 +14,7 @@ export async function getStaticProps() {
   };
 }
 
-export default function Home({allPostsData}) {
+export default function Home({ allPostsData }) {
   return (
     <Layout home>
       <Head>
@@ -21,7 +23,9 @@ export default function Home({allPostsData}) {
       <section className={utilStyles.headingMd}>
         <p>
           Technical Consultant, Servant Leader for Nonprofits | ReactJS & Python
-          Developer (certified) | Grant Writer (certified) | Machine Learning (ML) / Artificial Intelligence (Ai) Enthusiast (certified) | Currently pursuing Masters in Science Degree in Ai
+          Developer (certified) | Grant Writer (certified) | Machine Learning
+          (ML) / Artificial Intelligence (Ai) Enthusiast (certified) | Currently
+          pursuing Masters in Science Degree in Ai
         </p>
 
         <hr />
@@ -34,7 +38,10 @@ export default function Home({allPostsData}) {
         </p>
         <p>
           I can be reached on LinkedIn
-          <a href="https://www.linkedin.com/in/websitesupport247/" target="_blank">
+          <a
+            href="https://www.linkedin.com/in/websitesupport247/"
+            target="_blank"
+          >
             {" "}
             LinkedIn
           </a>{" "}
@@ -45,16 +52,16 @@ export default function Home({allPostsData}) {
         </p>
       </section>
 
-       <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
+      <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
         <h2 className={utilStyles.headingLg}>Blog</h2>
         <ul className={utilStyles.list}>
           {allPostsData.map(({ id, date, title }) => (
             <li className={utilStyles.listItem} key={id}>
-              {title}
+              <Link href={`/posts/${id}`}>{title}</Link>
               <br />
-              {id}
-              <br />
-              {date}
+              <small className={utilStyles.lightText}>
+                <Date dateString={date} />
+              </small>
             </li>
           ))}
         </ul>
